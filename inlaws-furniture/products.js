@@ -1,11 +1,11 @@
 /* ──────────────────────────────────────────────────────────────
-   In-law's Furniture: shop settings and the list of pieces.
+   The Tay's Furniture: shop settings and the list of pieces.
    This is the only file to edit when you add a piece, change a
    price or mark something as sold. Photos go in the images/ folder.
    ────────────────────────────────────────────────────────────── */
 
 window.SHOP = {
-  name: "In-law’s Furniture",
+  name: "The Tay’s Furniture",
 
   // Optional. Buying happens on Carousell. Add a WhatsApp number (country code,
   // digits only, e.g. "6591234567") to also show "Ask on WhatsApp" buttons.
