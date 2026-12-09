@@ -58,7 +58,8 @@ window.SHOP = {
                   the piece's Carousell button goes to your Carousell page instead.
    images         photo paths, first one is the cover
 
-   Details and photos below were copied from the Carousell listings on 9 Dec 2026. */
+   Details and photos below were copied from the Carousell listings on 9 Dec 2026
+   (the kitchen island on 10 Dec 2026). */
 
 window.PRODUCTS = [
   {
@@ -151,6 +152,20 @@ window.PRODUCTS = [
     notes: "Buyer arranges delivery. Items on the desk not included",
     carousell: "https://www.carousell.sg/p/black-electric-standing-desk-with-memory-preset-controller-1467941976/",
     images: ["images/electric-standing-desk-1.jpg", "images/electric-standing-desk-2.jpg", "images/electric-standing-desk-3.jpg", "images/electric-standing-desk-4.jpg"],
+  },
+  {
+    id: "ikea-vadholma-island",
+    name: "IKEA Vadholma kitchen island with butcher-block top",
+    category: "tables",
+    price: 100,
+    status: "available",
+    condition: "Well used",
+    size: "Over 1.2 m long",
+    material: "Thick wooden butcher-block top, black frame",
+    description: "A sturdy kitchen island with a thick wooden butcher-block top on a black frame. Two slatted shelves underneath for extra storage, plus a drawer for kitchen tools and utensils. Great for extra prep space or as a small breakfast bar, and fits well in most kitchens.",
+    notes: "No dismantling needed. We prefer Carousell delivery and the Buy button",
+    carousell: "https://www.carousell.sg/p/ikea-vadholma-kitchen-island-with-butcher-block-top-1478377118/",
+    images: ["images/ikea-vadholma-island-1.jpg", "images/ikea-vadholma-island-2.jpg"],
   },
   {
     id: "christmas-tree-set",
