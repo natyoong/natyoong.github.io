@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>In-law’s Furniture</title>
+<meta name="claude:search" content="A shop page for a small family furniture sale. Visitors browse pieces by type, open one to see its photos, size and condition, then buy it through its Carousell listing. Warm linen colours, serif headings and kraft-paper price tags, like a furniture catalogue or a classifieds listing.">
+<meta name="description" content="Well-loved furniture from our family’s home, ready for its next one. Browse the pieces, then buy them safely on Carousell.">
+<meta name="theme-color" content="#f4eee4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="In-law’s Furniture">
+<meta property="og:url" content="https://natyoong.github.io/inlaws-furniture/">
+<meta property="og:description" content="Well-loved furniture from our family’s home, ready for its next one. Browse the pieces and buy them on Carousell.">
+<meta property="og:image" content="https://natyoong.github.io/inlaws-furniture/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark brown L-shaped leather sofa and a glass coffee table in a bright living room">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://natyoong.github.io/inlaws-furniture/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Look: a warm, homey catalogue. Linen paper, walnut ink, and a kraft swing tag tied to every
+   piece, like the price tags in a furniture shop. Arched frames echo a doorway into the home.
+   Deliberately light-only. */
+:root {
+  --paper: #f4eee4;      /* page, warm linen */
+  --paper-2: #ebe3d6;    /* sunken: photo wells, placeholders */
+  --card: #fbf8f3;       /* raised: bands, dialog */
+  --ink: #2a201a;        /* walnut-black: text, primary buttons */
+  --ink-2: #5c4f45;      /* secondary text */
+  --muted: #776a5e;      /* small print */
+  --line: #ddd2c2;
+  --kraft: #e2c99f;      /* swing tag */
+  --kraft-ink: #4a3222;
+  --accent: #9a5b34;     /* oiled teak: eyebrows, italics */
+  --ok: #4f6b45;         /* available */
+  --hold: #8f6214;       /* reserved */
+  --sold: #a33a2a;       /* sold stamp */
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --radius: 14px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+:root:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0; overflow-x: clip;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+.wrap {
+  max-width: calc(1200px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; margin: 0; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 22px; border-radius: 999px;
+  font: 600 15px/1.2 var(--f-body); text-decoration: none; white-space: nowrap;
+  border: 1.5px solid var(--ink); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: #45362b; border-color: #45362b; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn-sm { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+.btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.btn-light:hover { background: var(--kraft); border-color: var(--kraft); }
+.btn-line-light { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 45%, transparent); }
+.btn-line-light:hover { border-color: var(--paper); }
+
+/* header */
+.site-head {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.site-head.scrolled { border-bottom-color: var(--line); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-display); font-weight: 600; font-size: 21px; letter-spacing: -.01em; white-space: nowrap; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand .arch { fill: var(--ink); }
+.brand .chair { fill: none; stroke: var(--kraft); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav a.l { text-decoration: none; font-size: 15px; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; }
+.nav a.l:hover { background: var(--paper-2); color: var(--ink); }
+.nav .btn { margin-left: 8px; }
+@media (max-width: 820px) { .nav a.l { display: none; } }
+@media (max-width: 400px) {
+  .brand { font-size: 18px; gap: 8px; } .brand svg { width: 30px; height: 30px; }
+  .nav .btn { padding-inline: 14px; }
+}
+
+/* placeholders, shown until a photo is added */
+.ph {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--line) 55%, transparent) 14px 15px),
+    var(--paper-2);
+  color: #a3948a; text-align: center;
+}
+.ph svg { width: 42%; max-width: 120px; height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ph span { font-size: 13px; color: var(--muted); letter-spacing: .02em; padding: 0 8px; }
+.ph.scene { display: block; background: var(--paper-2); }
+.ph.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; stroke-width: 2; }
+.ph.scene .floor { fill: #e4d9c9; stroke: none; }
+
+/* swing tag */
+.tag { position: absolute; top: 18px; left: 14px; z-index: 2; transform: rotate(-5deg); transform-origin: 0 50%; filter: drop-shadow(0 3px 4px rgba(42,32,26,.2)); pointer-events: none; }
+.tag::after { /* the string, threaded through the hole */
+  content: ""; position: absolute; left: 13px; bottom: 50%; width: 1.5px; height: 44px; border-radius: 1px;
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+  transform-origin: 50% 100%; transform: rotate(-16deg);
+}
+.tag-body {
+  display: block; position: relative;
+  background: var(--kraft); color: var(--kraft-ink);
+  font-family: var(--f-display); font-weight: 600; font-size: 17px; line-height: 1;
+  font-variant-numeric: lining-nums;
+  padding: 9px 14px 9px 27px;
+  clip-path: polygon(11px 0, 100% 0, 100% 100%, 11px 100%, 0 50%);
+}
+.tag-body::before { /* the hole */
+  content: ""; position: absolute; left: 10px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 1px 1px rgba(0,0,0,.3);
+}
+.tag-lg { top: auto; bottom: 60px; left: 14px; transform: rotate(-6deg); }
+.tag-lg::after { height: 80px; left: 18px; }
+.tag-lg .tag-body { font-size: 30px; padding: 14px 24px 14px 38px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); }
+.tag-lg .tag-body::before { left: 14px; width: 9px; height: 9px; margin-top: -4.5px; }
+.tag-lg small { display: block; font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+@media (min-width: 900px) { .tag-lg { left: -22px; } }
+
+/* hero */
+.hero { padding: clamp(28px, 6vw, 72px) 0 clamp(56px, 8vw, 104px); }
+.hero .wrap { display: grid; gap: 44px; align-items: center; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; gap: 72px; } }
+.hero h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: 1; letter-spacing: -.025em; margin: 0; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.lede { font-size: clamp(17px, 1.6vw, 19px); color: var(--ink-2); max-width: 32em; margin: 22px 0 30px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 480px) { .hide-sm { display: none; } }
+.facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 40px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); }
+.facts dt { font-size: 13px; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-family: var(--f-display); font-size: 26px; line-height: 1.2; }
+.hero-visual { position: relative; width: 100%; max-width: 520px; justify-self: center; }
+.hero-photo {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2);
+  border-radius: 50% 50% 22px 22px / 38% 38% 22px 22px; /* arched doorway */
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 540px) {
+  .hero-photo { aspect-ratio: 1 / 1; }
+  .tag-lg { bottom: 40px; }
+  .tag-lg .tag-body { font-size: 26px; padding: 12px 20px 12px 34px; }
+  .facts { gap: 14px 28px; }
+  .facts dd { font-size: 23px; }
+}
+
+/* sections */
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.band { background: var(--card); border-block: 1px solid var(--line); }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 32px; }
+.section-head .sub { margin: 12px 0 0; color: var(--ink-2); max-width: 34em; }
+.count { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.notice { display: inline-flex; align-items: center; gap: 8px; margin: -8px 0 24px; padding: 8px 14px; border-radius: 12px; background: color-mix(in srgb, var(--kraft) 70%, transparent); color: var(--kraft-ink); font-size: 14px; font-weight: 600; }
+.notice svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .notice { margin: -8px 0 26px; font-size: 15px; }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-bottom: 32px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  flex: none; min-height: 40px; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  font-size: 14px; font-weight: 500; line-height: 1; transition: background .15s, color .15s, border-color .15s;
+}
+.chip:hover { border-color: var(--ink-2); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip .n { opacity: .6; margin-left: 5px; font-variant-numeric: tabular-nums; }
+.switch { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); cursor: pointer; user-select: none; }
+.switch input { appearance: none; -webkit-appearance: none; margin: 0; flex: none; width: 40px; height: 24px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.switch input:checked { background: var(--ok); }
+.switch input:checked::after { transform: translateX(16px); }
+@media (max-width: 640px) {
+  .chips {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter);
+  }
+  .chips::-webkit-scrollbar { display: none; }
+}
+
+/* product grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 252px), 1fr)); gap: 40px 24px; }
+@media (max-width: 540px) { .grid { grid-template-columns: 1fr 1fr; gap: 28px 12px; } }
+.item-link { display: block; text-decoration: none; color: inherit; border-radius: var(--radius); }
+.item-media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
+.item-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.item-link:hover .item-media img { transform: scale(1.035); }
+.item h3 { font-size: 21px; line-height: 1.2; margin: 14px 0 4px; }
+.item-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.item-meta { margin: 0; font-size: 14px; color: var(--ink-2); }
+.flag { position: absolute; top: 14px; right: 14px; z-index: 2; background: var(--card); color: var(--hold); font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 5px 11px; border-radius: 999px; }
+.stamp {
+  position: absolute; z-index: 3; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg);
+  border: 2.5px solid var(--sold); border-radius: 6px; padding: 7px 16px 5px;
+  color: var(--sold); background: color-mix(in srgb, var(--paper) 72%, transparent);
+  font: 700 22px/1 var(--f-display); letter-spacing: .2em; text-transform: uppercase; padding-left: calc(16px + .2em);
+}
+.is-sold .item-media > img, .is-sold .item-media > .ph { filter: grayscale(.9); opacity: .6; }
+.is-sold .tag-body { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.is-sold h3, .is-sold .item-meta { color: var(--muted); }
+@media (max-width: 540px) {
+  .item h3 { font-size: 17px; margin-top: 10px; }
+  .item-meta { font-size: 13px; }
+  .item .tag { top: 14px; left: 10px; }
+  .item .tag-body { font-size: 15px; padding: 7px 10px 7px 24px; }
+  .flag { top: 10px; right: 10px; font-size: 11px; padding: 4px 9px; }
+  .stamp { font-size: 16px; padding: 6px 12px 4px calc(12px + .2em); }
+  .ph svg { width: 48%; }
+}
+.empty { padding: 48px 24px; text-align: center; color: var(--ink-2); background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); margin: 0; }
+
+/* how it works */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 36px 32px; }
+.steps li { border-top: 1.5px solid var(--ink); padding-top: 20px; }
+.steps .num { display: block; font-family: var(--f-display); font-style: italic; font-size: 46px; line-height: 1; color: var(--accent); }
+.steps h3 { font-size: 25px; line-height: 1.2; margin: 16px 0 8px; }
+.steps p { margin: 0; color: var(--ink-2); max-width: 30em; }
+
+/* story */
+.story { display: grid; gap: 24px; }
+@media (min-width: 900px) { .story { grid-template-columns: 1fr 1.4fr; gap: 72px; } }
+.story-copy p { color: var(--ink-2); font-size: clamp(17px, 1.6vw, 20px); max-width: 34em; margin: 18px 0 0; }
+.story-copy p:first-child { margin-top: 0; }
+.story-copy .sign { font-family: var(--f-display); font-style: italic; font-size: 24px; color: var(--ink); margin-top: 26px; }
+
+/* FAQ */
+.faq { display: grid; gap: 36px; }
+@media (min-width: 900px) { .faq { grid-template-columns: 1fr 1.4fr; gap: 72px; } }
+.faq .sub { color: var(--ink-2); margin: 14px 0 0; }
+.faq-list details { border-top: 1px solid var(--line); }
+.faq-list details:last-child { border-bottom: 1px solid var(--line); }
+.faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-weight: 600; font-size: 17px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: ""; flex: none; width: 13px; height: 13px; transition: transform .2s;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.75px no-repeat, linear-gradient(currentColor 0 0) center / 1.75px 100% no-repeat;
+}
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details > :not(summary) { margin: -4px 0 22px; color: var(--ink-2); max-width: 40em; }
+.cond { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+.cond dt { font-weight: 600; color: var(--ink); }
+.cond dd { margin: 0; }
+
+/* contact */
+.contact { padding: clamp(64px, 9vw, 112px) 0 clamp(32px, 5vw, 56px); }
+.contact-card { background: var(--ink); color: var(--paper); border-radius: 28px; padding: clamp(32px, 6vw, 72px); display: grid; gap: 32px; align-items: center; position: relative; overflow: hidden; }
+@media (min-width: 860px) { .contact-card { grid-template-columns: 1fr auto; } }
+.contact-card h2 { font-size: clamp(34px, 4.8vw, 54px); }
+.contact-card p { color: color-mix(in srgb, var(--paper) 76%, transparent); margin: 14px 0 0; max-width: 30em; font-size: 17px; }
+.contact-card .phone a { color: var(--paper); font-weight: 600; white-space: nowrap; text-underline-offset: 3px; }
+.site-foot { padding: 8px 0 calc(32px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 14px; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.site-foot p { margin: 0; }
+.site-foot a { color: var(--ink-2); text-decoration: none; }
+.site-foot a:hover { text-decoration: underline; }
+.foot-links { display: flex; gap: 20px; }
+
+/* piece detail */
+dialog.piece {
+  padding: 0; border: 0; overflow: hidden;
+  width: min(1060px, calc(100vw - 48px)); max-width: none;
+  height: min(720px, calc(100dvh - 48px)); max-height: none;
+  border-radius: 22px; background: var(--card); color: var(--ink);
+  box-shadow: 0 40px 100px -20px rgba(42,32,26,.5);
+}
+dialog.piece::backdrop { background: rgba(42,32,26,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.piece-inner { height: 100%; display: grid; grid-template-columns: 1.1fr 1fr; }
+.gallery { display: flex; flex-direction: column; min-height: 0; background: var(--paper-2); }
+.stage { position: relative; flex: 1; min-height: 0; }
+.track { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; height: 100%; position: relative; scroll-snap-align: start; }
+.slide img { width: 100%; height: 100%; object-fit: contain; } /* show the whole photo, whatever its shape */
+.arrow {
+  position: absolute; top: 50%; z-index: 2; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--card) 90%, transparent); box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow.prev { left: 14px; } .arrow.next { right: 14px; }
+.arrow:disabled { opacity: 0; pointer-events: none; }
+.thumbs { flex: none; display: flex; gap: 8px; padding: 12px; overflow-x: auto; scrollbar-width: none; }
+.thumbs button { flex: none; width: 60px; height: 60px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid transparent; cursor: pointer; background: var(--paper); opacity: .7; }
+.thumbs button[aria-current="true"] { border-color: var(--ink); opacity: 1; }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.piece-info { overflow-y: auto; padding: 48px 44px 36px; }
+.piece-info h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.price { font-family: var(--f-display); font-size: 30px; line-height: 1.2; margin: 14px 0 8px; }
+.price .was { font-family: var(--f-body); font-size: 15px; color: var(--muted); margin-left: 10px; }
+.status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin: 0; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.s-available { color: var(--ok); } .s-reserved { color: var(--hold); } .s-sold { color: var(--sold); }
+.desc { margin: 22px 0 0; color: var(--ink-2); font-size: 16.5px; }
+.specs { margin: 26px 0 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--line); }
+.specs div { display: contents; }
+.specs dt, .specs dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.specs dt { color: var(--muted); font-size: 14px; padding-right: 28px; }
+.piece-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.fine { font-size: 13.5px; color: var(--muted); margin: 16px 0 0; }
+.linkish { background: none; border: 0; padding: 6px 0; cursor: pointer; font: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.linkish:hover { color: var(--ink); }
+.close {
+  position: absolute; top: 14px; right: 14px; z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 859px) {
+  dialog.piece { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+  .piece-inner { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .stage { flex: none; height: min(125vw, 68dvh); }
+  .piece-info { overflow: visible; padding: 26px 20px calc(36px + env(safe-area-inset-bottom, 0px)); }
+  .close { top: max(14px, env(safe-area-inset-top, 0px)); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="arch" d="M5 38V19a15 15 0 0 1 30 0v19z"/><path class="chair" d="M16.5 26V15.5h7V26M13.5 26h13M15 26v7M25 26v7"/></svg>
+      <span>In-law’s Furniture</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="l" href="#shop">Shop</a>
+      <a class="l" href="#how">How it works</a>
+      <a class="l" href="#story">Our story</a>
+      <a class="l" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" data-carousell data-needs="carousell" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span><span class="hide-sm">Shop on </span>Carousell</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Family furniture · <span data-area>Singapore</span></p>
+        <h1>Good furniture, <em>ready for its next home.</em></h1>
+        <p class="lede">Solid, well-kept pieces from our in-laws’ home. Each one is photographed, measured and described honestly, and listed on Carousell so you can chat, make an offer and buy it safely there.</p>
+        <p class="notice" data-notice hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#shop">Browse the pieces <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#how">How buying works</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Pieces listed</dt><dd data-count="all">–</dd></div>
+          <div><dt>Still available</dt><dd data-count="available">–</dd></div>
+          <div><dt>Buy safely on</dt><dd>Carousell</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo" data-img="heroImage" data-alt="A living room furnished with pieces from the shop">
+          <div class="ph scene">
+            <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <rect class="floor" x="-100" y="396" width="600" height="200"/>
+              <path d="M-100 396h600"/>
+              <circle cx="200" cy="188" r="50"/><path d="M174 168a32 32 0 0 1 22-16"/>
+              <path d="M119 282h162a14 14 0 0 1 14 14v36H105v-36a14 14 0 0 1 14-14z"/>
+              <rect x="84" y="314" width="32" height="62" rx="13"/><rect x="284" y="314" width="32" height="62" rx="13"/>
+              <path d="M116 336h168v40H116zM200 336v40M96 376v20M304 376v20"/>
+              <path d="M346 396V216M330 396h32M322 216h48l-11-44h-26z"/>
+              <path d="M36 396l5-38h32l5 38zM57 358c-2-30-14-48-30-58M57 358c0-34 6-60 20-76M57 358c-6-22-4-44 0-62"/>
+              <ellipse cx="200" cy="424" rx="160" ry="13"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tag tag-lg" data-from hidden><span class="tag-body"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2>The pieces</h2>
+          <p class="sub">Tap any piece for more photos, measurements and notes on its condition.</p>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <p class="notice" data-notice hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></p>
+      <div class="filters">
+        <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+        <label class="switch"><input type="checkbox" id="hideSold"> Hide sold pieces</label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nothing here right now. Check back soon, or ask us what’s coming next.</p>
+      <noscript><p class="empty">Please turn on JavaScript to browse the pieces.</p></noscript>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How buying works</p>
+          <h2>Simple and safe, through Carousell.</h2>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">01</span><h3>Pick a piece</h3><p>Every piece has photos, measurements and an honest note on its condition, marks and all.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Buy it on Carousell</h3><p>Tap “Buy on Carousell” to open its listing. Chat with us there, make an offer, or buy it with the Buy button.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Get it home</h3><p>Many pieces can be delivered with Carousell’s bulky item delivery, which comes with movers and insurance. If you’d rather not use Carousell delivery, please arrange your own delivery and pay us by PayNow.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" id="story">
+    <div class="wrap story">
+      <div>
+        <p class="eyebrow">Our story</p>
+        <h2>Why “In-law’s”?</h2>
+      </div>
+      <div class="story-copy">
+        <p>Because it’s our in-laws’ furniture! Over the years they’ve filled their home with high quality pieces that were made to last. Now they’re making a little space, and these pieces are ready for a new family to enjoy.</p>
+        <p>Everything here is something they’ve owned and cared for, and we’ll always tell you about the scratches and wobbles before you buy.</p>
+        <p class="sign">With love, the family</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: check these answers match how you'll actually sell -->
+  <section class="section band" id="faq">
+    <div class="wrap faq">
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h2>Questions, answered.</h2>
+        <p class="sub" data-needs="carousell" hidden>Something else on your mind? <a data-carousell>Message us on Carousell</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I buy a piece?</summary>
+          <p>Tap “Buy on Carousell” on the piece you like. It opens the listing, where you can chat with us, make an offer, or buy it with Carousell’s Buy button.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>If you use Carousell delivery, pay with Carousell’s Buy button: Carousell holds your payment and only releases it to us after you’ve received the piece. If you’re arranging your own delivery, pay us by PayNow.</p>
+        </details>
+        <details>
+          <summary>Do you deliver?</summary>
+          <p>Many pieces can be delivered with Carousell’s bulky item delivery, which you choose when you buy and which includes movers and insurance. If you’d rather not use it, please arrange your own delivery and pay us by PayNow.</p>
+        </details>
+        <details>
+          <summary>Can I make an offer?</summary>
+          <p>Yes. Use Make Offer on the piece’s Carousell listing.</p>
+        </details>
+        <details>
+          <summary>What do the condition labels mean?</summary>
+          <p>We use the same labels as Carousell:</p>
+          <dl class="cond">
+            <dt>Like new</dt><dd>Barely used, as good as new.</dd>
+            <dt>Lightly used</dt><dd>Used with care. Any marks are hard to spot.</dd>
+            <dt>Well used</dt><dd>Some visible wear or small flaws.</dd>
+            <dt>Heavily used</dt><dd>Obvious signs of use, priced to match.</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Spotted something you like?</h2>
+          <p>Every piece is on our Carousell page, where you can chat with us, make an offer and buy it safely.</p>
+          <p class="phone" id="phoneLine" hidden>Questions? WhatsApp us at <a id="phoneLink" target="_blank" rel="noopener"></a></p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-light" data-carousell data-needs="carousell" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Shop on Carousell</a>
+          <a class="btn btn-line-light" data-wa hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.2L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/></svg>WhatsApp us</a>
+          <a class="btn btn-line-light" id="emailBtn" hidden>Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> In-law’s Furniture · <span data-area>Singapore</span></p>
+    <span class="foot-links"><a data-carousell data-needs="carousell" hidden>Carousell</a><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<dialog class="piece" id="piece" aria-labelledby="pieceTitle">
+  <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="piece-inner">
+    <div class="gallery">
+      <div class="stage">
+        <div class="track" id="track" tabindex="0" aria-label="Photos"></div>
+        <button class="arrow prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="arrow next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="piece-info" id="pieceInfo"></div>
+  </div>
+</dialog>
+
+<script src="products.js"></script>
+<script>
+"use strict";
+(() => {
+  const S = window.SHOP || {};
+  const P = window.PRODUCTS || [];
+  const CATS = S.categories || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = n => (typeof n === "number") ? (S.currency || "S$") + n.toLocaleString("en-SG") : "Ask for price";
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const ORDER = { available: 0, reserved: 1, sold: 2 };
+  const STATUS = { available: "Available", reserved: "Reserved", sold: "Sold" };
+
+  const ICONS = {
+    chair:   '<path d="M24 9h16a2 2 0 0 1 2 2v21H22V11a2 2 0 0 1 2-2zM17 32h30v6H17zM20 38v18M44 38v18"/>',
+    table:   '<path d="M6 22h52v6H6zM12 28v28M52 28v28M12 42h40"/>',
+    sofa:    '<path d="M12 30v-8a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8M6 34a4 4 0 0 1 8 0v6h36v-6a4 4 0 0 1 8 0v12H6zM10 46v6M54 46v6"/>',
+    bed:     '<path d="M8 14v38M8 36h44a4 4 0 0 1 4 4v12M8 46h48M14 36v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5"/>',
+    storage: '<path d="M12 8h40v42H12zM12 22h40M12 36h40M28 15h8M28 29h8M28 43h8M16 50v5M48 50v5"/>',
+    lamp:    '<path d="M22 8h20l7 18H15zM32 26v26M22 56h20M32 52v4"/>',
+  };
+  const CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.6 7.2L4 20l1.3-4.2A8 8 0 1 1 20 11.5z"/></svg>';
+  const placeholder = cat => `<div class="ph"><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[(CATS[cat] || {}).icon] || ICONS.chair}</svg><span>Photo coming soon</span></div>`;
+
+  // WhatsApp is optional: its buttons only appear once SHOP.whatsapp has a number.
+  const waNumber = String(S.whatsapp || "").replace(/\D/g, "");
+  const wa = text => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+  const pieceUrl = id => location.href.split("#")[0] + "#" + encodeURIComponent(id);
+
+  // shop-wide details
+  $$("[data-area]").forEach(el => { el.textContent = S.area || "Singapore"; });
+  $$("[data-wa]").forEach(a => {
+    if (!waNumber) { a.hidden = true; return; }
+    a.href = wa(`Hi! I found ${S.name} and have a question.`); a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+  });
+  if (S.email) { const e = $("#emailBtn"); e.href = "mailto:" + S.email; e.hidden = false; }
+  if (S.phone && waNumber) {
+    const a = $("#phoneLink");
+    a.textContent = S.phone; a.href = wa(`Hi! I found ${S.name} and have a question.`);
+    $("#phoneLine").hidden = false;
+  }
+  const webUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  const carousell = webUrl(S.carousell);
+  if (carousell) {
+    $$("[data-carousell]").forEach(a => { a.href = carousell; a.target = "_blank"; a.rel = "noopener"; });
+    $$('[data-needs="carousell"]').forEach(el => { el.hidden = false; });
+  }
+  if (S.notice) $$("[data-notice]").forEach(n => { $("span", n).textContent = S.notice; n.hidden = false; });
+  $("#year").textContent = new Date().getFullYear();
+  $$("[data-img]").forEach(box => {
+    const src = S[box.dataset.img];
+    if (src) box.innerHTML = `<img src="${esc(src)}" alt="${esc(box.dataset.alt)}">`;
+  });
+  $('[data-count="all"]').textContent = P.length;
+  $('[data-count="available"]').textContent = P.filter(p => p.status === "available").length;
+  const prices = P.filter(p => p.status === "available" && typeof p.price === "number").map(p => p.price);
+  if (prices.length) {
+    const t = $("[data-from]");
+    t.querySelector(".tag-body").innerHTML = `<small>Pieces from</small>${money(Math.min(...prices))}`;
+    t.hidden = false;
+  }
+
+  // header rule once the page scrolls
+  const head = $(".site-head");
+  const onScroll = () => head.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // catalogue
+  const grid = $("#grid"), chips = $("#chips"), hideSoldBox = $("#hideSold");
+  let cat = "all";
+
+  function card(p) {
+    const cover = (p.images || [])[0];
+    return `<article class="item is-${esc(p.status)}">
+      <a class="item-link" href="#${esc(encodeURIComponent(p.id))}" data-id="${esc(p.id)}">
+        <div class="item-media">
+          ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : placeholder(p.category)}
+          <span class="tag"><span class="tag-body">${money(p.price)}</span></span>
+          ${p.status === "reserved" ? '<span class="flag">Reserved</span>' : ""}
+          ${p.status === "sold" ? '<span class="stamp">Sold</span>' : ""}
+        </div>
+        <h3>${esc(p.name)}</h3>
+        <p class="item-meta">${esc(p.condition || "")}</p>
+      </a>
+    </article>`;
+  }
+
+  function render() {
+    const hideSold = hideSoldBox.checked;
+    const pool = P.filter(p => !(hideSold && p.status === "sold"));
+    const present = Object.keys(CATS).filter(k => P.some(p => p.category === k));
+    if (cat !== "all" && !present.includes(cat)) cat = "all";
+    chips.innerHTML = [["all", "All"], ...present.map(k => [k, CATS[k].label])].map(([k, label]) => {
+      const n = k === "all" ? pool.length : pool.filter(p => p.category === k).length;
+      return `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === cat}">${esc(label)}<span class="n">${n}</span></button>`;
+    }).join("");
+    const list = pool
+      .filter(p => cat === "all" || p.category === cat)
+      .sort((a, b) => (ORDER[a.status] ?? 0) - (ORDER[b.status] ?? 0));
+    grid.innerHTML = list.map(card).join("");
+    $("#empty").hidden = list.length > 0;
+    $("#count").textContent = `Showing ${list.length} of ${P.length} pieces`;
+  }
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    cat = b.dataset.cat; render();
+    const again = chips.querySelector(`[data-cat="${cat}"]`); again && again.focus();
+  });
+  hideSoldBox.addEventListener("change", render);
+  render();
+
+  // piece detail: each piece has its own link (#piece-id) so it can be shared on WhatsApp
+  const dlg = $("#piece"), track = $("#track"), thumbs = $("#thumbs"), info = $("#pieceInfo");
+  const prevBtn = $(".arrow.prev", dlg), nextBtn = $(".arrow.next", dlg);
+  let pushed = false, clicked = null, count = 1;
+
+  const spec = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+  const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  function syncGallery() {
+    const i = current();
+    $$("button", thumbs).forEach((b, j) => b.setAttribute("aria-current", String(i === j)));
+    prevBtn.disabled = i <= 0; nextBtn.disabled = i >= count - 1;
+  }
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth, behavior: "smooth" });
+
+  function openPiece(id) {
+    const p = byId[id]; if (!p) return;
+    const imgs = (p.images || []).filter(Boolean);
+    count = Math.max(1, imgs.length);
+    track.innerHTML = imgs.length
+      ? imgs.map((src, i) => `<div class="slide"><img src="${esc(src)}" alt="${esc(p.name)}, photo ${i + 1} of ${imgs.length}"${i ? ' loading="lazy"' : ""}></div>`).join("")
+      : `<div class="slide">${placeholder(p.category)}</div>`;
+    thumbs.innerHTML = imgs.length > 1
+      ? imgs.map((src, i) => `<button type="button" data-i="${i}" aria-label="Show photo ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join("")
+      : "";
+    thumbs.hidden = prevBtn.hidden = nextBtn.hidden = imgs.length < 2;
+
+    const label = (CATS[p.category] || {}).label || "";
+    // Buying happens on Carousell; WhatsApp is a second option only when a number is set.
+    const listing = webUrl(p.carousell) || carousell;
+    const ask = `Hi! I'm interested in the ${p.name} (${money(p.price)}) from ${S.name}. Is it still available?\n${pieceUrl(p.id)}`;
+    const askBtn = cls => `<a class="btn ${cls}" href="${esc(wa(ask))}" target="_blank" rel="noopener">${CHAT}Ask on WhatsApp</a>`;
+    const BAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+    let actions;
+    if (p.status === "sold") actions = `<button class="btn btn-primary" type="button" data-close data-show-available>See what’s still available</button>`;
+    else if (listing) actions = `<a class="btn btn-primary" href="${esc(listing)}" target="_blank" rel="noopener">${BAG}${webUrl(p.carousell) ? "Buy on Carousell" : "Find it on Carousell"}</a>${waNumber ? askBtn("btn-ghost") : ""}`;
+    else actions = askBtn("btn-primary");
+    const statusLine = {
+      available: "Available",
+      reserved: "Reserved for someone · ask to be next in line",
+      sold: "Sold · this one has found a new home",
+    }[p.status] || STATUS[p.status] || "";
+    info.innerHTML = `
+      <p class="eyebrow">${esc(label)}</p>
+      <h2 id="pieceTitle">${esc(p.name)}</h2>
+      <p class="price">${money(p.price)}${typeof p.originalPrice === "number" ? `<span class="was">${money(p.originalPrice)} new</span>` : ""}</p>
+      <p class="status s-${esc(p.status)}"><i></i>${esc(statusLine)}</p>
+      ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
+      <dl class="specs">${spec("Size", p.size)}${spec("Material", p.material)}${spec("Condition", p.condition)}${spec("Note", p.notes)}</dl>
+      <div class="piece-actions">${actions}</div>
+      <p class="fine">${p.status === "sold" ? "" : "Pay with Carousell’s Buy button and your money is only released to us once you’ve received the piece. Arranging your own delivery? Pay us by PayNow instead. "}<button class="linkish" type="button" data-copy="${esc(pieceUrl(p.id))}">Copy link to this piece</button></p>`;
+
+    if (!dlg.open) dlg.showModal();
+    track.scrollLeft = 0; info.scrollTop = 0; $(".piece-inner", dlg).scrollTop = 0;
+    syncGallery();
+    document.title = `${p.name} · ${S.name}`;
+  }
+
+  // A card is a plain #piece-id link: following it changes the hash, and the hash opens the piece.
+  grid.addEventListener("click", e => {
+    const a = e.target.closest("a[data-id]");
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (hashId() === a.dataset.id) { e.preventDefault(); openPiece(a.dataset.id); return; }
+    clicked = a.dataset.id;
+  });
+  function hashId() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; }
+  }
+  function route() {
+    const id = hashId();
+    // Only a card click on this page adds a history step that closing should undo;
+    // a shared link, typed address or back/forward does not.
+    pushed = !!id && clicked === id;
+    clicked = null;
+    if (byId[id]) openPiece(id);
+    else if (dlg.open) { pushed = false; dlg.close(); }
+  }
+  addEventListener("hashchange", route);
+  dlg.addEventListener("close", () => {
+    document.title = S.name;
+    if (byId[hashId()]) {
+      try {
+        if (pushed) history.back();
+        else history.replaceState(null, "", location.pathname + location.search);
+      } catch { /* some hosts don't allow history changes; the link just stays */ }
+    }
+    pushed = false;
+  });
+  dlg.addEventListener("click", async e => {
+    if (e.target === dlg) return dlg.close(); // backdrop
+    const copy = e.target.closest("[data-copy]");
+    if (copy) {
+      const label = copy.dataset.label || (copy.dataset.label = copy.textContent);
+      try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = "Link copied"; }
+      catch { copy.textContent = "Couldn’t copy the link"; }
+      setTimeout(() => { copy.textContent = label; }, 2000);
+      return;
+    }
+    if (e.target.closest("[data-close]")) {
+      const showAvailable = !!e.target.closest("[data-show-available]");
+      dlg.close();
+      if (showAvailable) {
+        hideSoldBox.checked = true; render();
+        setTimeout(() => $("#shop").scrollIntoView({ behavior: "smooth" }), 60);
+      }
+    }
+  });
+  thumbs.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); });
+  prevBtn.addEventListener("click", () => go(current() - 1));
+  nextBtn.addEventListener("click", () => go(current() + 1));
+  track.addEventListener("scroll", syncGallery, { passive: true });
+  dlg.addEventListener("keydown", e => {
+    if (count < 2 || e.target.closest("a, input, textarea")) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
+  });
+
+  route(); // open a piece straight away if the page was opened from a shared link
+})();
+</script>
+</body>
+</html>
